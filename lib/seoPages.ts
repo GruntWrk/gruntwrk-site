@@ -1,7 +1,5 @@
+import { APP_BASE_URL, providerSignupHref } from "./appDestination";
 import { SITE_URL, type Locale } from "./i18n";
-
-const APP_BASE_URL = "https://app.gruntwrk.com";
-
 
 export type SeoPageKind =
   | "audience"
@@ -718,15 +716,6 @@ function buildProviderSearchHref(opts?: { category?: string; town?: string }) {
   return `${APP_BASE_URL}/directory?${params.toString()}`;
 }
 
-function buildProviderSignupHref() {
-  const params = new URLSearchParams({
-    intent: "register",
-    section: "provider",
-    next: "/provider/profile",
-  });
-  return `${APP_BASE_URL}/login?${params.toString()}`;
-}
-
 function buildServiceCard(locale: Locale, service: ServiceDefinition): SeoCard {
   return {
     title: service.name[locale],
@@ -753,10 +742,10 @@ function buildProvidersPage(locale: Locale): Omit<ResolvedSeoPage, "id" | "kind"
     heroTitle: locale === "de" ? "Lokale Auftr\u00E4ge gewinnen, ohne f\u00FCr Kundenkontakte zu zahlen" : (isPt
       ? "Ganhe trabalho local sem pagar para perseguir leads"
       : "Win local work without paying to chase leads"),
-    heroDescription: locale === "de" ? "Erstellen Sie ein \u00F6ffentliches Profil, erhalten Sie direkte Anfragen und zahlen Sie die Auftragsgeb\u00FChr von 10 % erst, wenn der Auftrag zustande kommt." : (isPt
-      ? "Crie um perfil público, receba pedidos diretos e pague apenas a taxa de trabalho de 10% quando o trabalho avança."
-      : "Create a public profile, receive direct requests, and only pay the 10% provider job fee when the work moves ahead."),
-    primaryCta: { label: LABELS.join[locale], href: buildProviderSignupHref() },
+    heroDescription: locale === "de" ? "Erstellen Sie ein \u00F6ffentliches Profil, erhalten Sie direkte Anfragen und zahlen Sie die Auftragsgeb\u00FChr von 10 % erst, wenn der Auftrag abgeschlossen ist." : (isPt
+      ? "Crie um perfil público, receba pedidos diretos e pague apenas a taxa de trabalho de 10% após a conclusão do trabalho."
+      : "Create a public profile, receive direct requests, and only pay the 10% provider job fee after the work is completed."),
+    primaryCta: { label: LABELS.join[locale], href: providerSignupHref() },
     secondaryCta: { label: LABELS.services[locale], href: localizedPath(locale, [LABELS.servicesSegment[locale]]) },
     sections: [
       {
@@ -800,7 +789,7 @@ function buildProvidersPage(locale: Locale): Omit<ResolvedSeoPage, "id" | "kind"
     faqs: locale === "de" ? [
     {
         question: "Welche Kosten entstehen f\u00FCr Dienstleister?",
-        answer: "Auf GruntWrk bezahlen Sie nicht f\u00FCr die Antwort auf eine Anfrage. Die Auftragsgeb\u00FChr betr\u00E4gt 10 %, wenn der Auftrag zustande kommt.",
+        answer: "Auf GruntWrk bezahlen Sie nicht f\u00FCr die Antwort auf eine Anfrage. Die Auftragsgeb\u00FChr betr\u00E4gt 10 %, wenn der Auftrag abgeschlossen ist.",
     },
     {
         question: "Kann ich mein Einsatzgebiet selbst ausw\u00E4hlen?",
@@ -810,7 +799,7 @@ function buildProvidersPage(locale: Locale): Omit<ResolvedSeoPage, "id" | "kind"
       ? [
           {
             question: "Como funciona o preço para prestadores?",
-            answer: "No GruntWrk não paga para responder. A taxa de trabalho é 10% quando o trabalho avança.",
+            answer: "No GruntWrk não paga para responder. A taxa de trabalho é 10% após a conclusão do trabalho.",
           },
           {
             question: "Posso aderir se estiver numa das cidades suportadas?",
@@ -820,7 +809,7 @@ function buildProvidersPage(locale: Locale): Omit<ResolvedSeoPage, "id" | "kind"
       : [
           {
             question: "How does pricing work for providers?",
-            answer: "On GruntWrk you do not pay to respond. The provider job fee is 10% when the work moves ahead.",
+            answer: "On GruntWrk you do not pay to respond. The provider job fee is 10% after the work is completed.",
           },
           {
             question: "Can I choose the area where I work?",
@@ -849,18 +838,18 @@ function buildProviderRegisterPage(locale: Locale): Omit<ResolvedSeoPage, "id" |
     heroTitle: locale === "de" ? "Vor Ort gefunden werden und Auftr\u00E4ge ohne laufende Kosten verwalten" : (isPt
       ? "Seja encontrado localmente e gira trabalho sem o custo"
       : "Get found locally and manage work without the cost"),
-    heroDescription: locale === "de" ? "Erstellen Sie ein \u00F6ffentliches Profil, teilen Sie Ihre Verf\u00FCgbarkeit, erhalten Sie direkte Anfragen und geben Sie Angebote f\u00FCr passende Auftr\u00E4ge ab. GruntWrk h\u00E4lt Kundenkommunikation, Zahlungsschritte und Auftragsfortschritt in einem Ablauf zusammen." : (isPt
-      ? "Crie um perfil público, partilhe a sua disponibilidade, receba pedidos diretos e envie orçamentos para trabalho que encaixa. O GruntWrk ajuda-o a manter a comunicação com clientes, passos de pagamento e progresso do trabalho organizados num só fluxo."
-      : "Create a public profile, share your availability, receive direct requests, and send quotes for work that fits. GruntWrk helps you keep customer communication, payment steps, and job progress organized in one workflow."),
-    primaryCta: { label: locale === "de" ? "Dienstleistungen anbieten" : (isPt ? "Começar a oferecer serviços" : "Start offering services"), href: buildProviderSignupHref() },
+    heroDescription: locale === "de" ? "Erstellen Sie ein \u00F6ffentliches Profil, teilen Sie Ihre Verf\u00FCgbarkeit, erhalten Sie direkte Anfragen und geben Sie Angebote f\u00FCr passende Auftr\u00E4ge ab. Verwalten Sie Kundenkommunikation und Auftragsfortschritt auf GruntWrk. Kunden bezahlen Sie direkt." : (isPt
+      ? "Crie um perfil público, partilhe a sua disponibilidade, receba pedidos diretos e envie orçamentos para trabalho que encaixa. Use o GruntWrk para gerir a comunicação com os clientes e acompanhar o trabalho. Os clientes pagam-lhe diretamente."
+      : "Create a public profile, share your availability, receive direct requests, and send quotes for work that fits. Use GruntWrk to manage customer communication and job progress. Customers pay you directly."),
+    primaryCta: { label: locale === "de" ? "Dienstleistungen anbieten" : (isPt ? "Começar a oferecer serviços" : "Start offering services"), href: providerSignupHref() },
     providerCta: {
       badge: locale === "de" ? "F\u00FCr Dienstleister" : (isPt ? "Para prestadores" : "For providers"),
       title: locale === "de" ? "Vor Ort gefunden werden und Auftr\u00E4ge ohne laufende Kosten verwalten" : (isPt
         ? "Seja encontrado localmente e gira trabalho sem o custo"
         : "Get found locally and manage work without the cost"),
-      desc: locale === "de" ? "Erstellen Sie ein \u00F6ffentliches Profil, teilen Sie Ihre Verf\u00FCgbarkeit, erhalten Sie direkte Anfragen und geben Sie Angebote f\u00FCr passende Auftr\u00E4ge ab. GruntWrk h\u00E4lt Kundenkommunikation, Zahlungsschritte und Auftragsfortschritt in einem Ablauf zusammen." : (isPt
-        ? "Crie um perfil público, partilhe a sua disponibilidade, receba pedidos diretos e envie orçamentos para trabalho que encaixa. O GruntWrk ajuda-o a manter a comunicação com clientes, passos de pagamento e progresso do trabalho organizados num só fluxo."
-        : "Create a public profile, share your availability, receive direct requests, and send quotes for work that fits. GruntWrk helps you keep customer communication, payment steps, and job progress organized in one workflow."),
+      desc: locale === "de" ? "Erstellen Sie ein \u00F6ffentliches Profil, teilen Sie Ihre Verf\u00FCgbarkeit, erhalten Sie direkte Anfragen und geben Sie Angebote f\u00FCr passende Auftr\u00E4ge ab. Verwalten Sie Kundenkommunikation und Auftragsfortschritt auf GruntWrk. Kunden bezahlen Sie direkt." : (isPt
+        ? "Crie um perfil público, partilhe a sua disponibilidade, receba pedidos diretos e envie orçamentos para trabalho que encaixa. Use o GruntWrk para gerir a comunicação com os clientes e acompanhar o trabalho. Os clientes pagam-lhe diretamente."
+        : "Create a public profile, share your availability, receive direct requests, and send quotes for work that fits. Use GruntWrk to manage customer communication and job progress. Customers pay you directly."),
       perks: locale === "de" ? [
     "Zeigen Sie Ihre Dienstleistungen und Verf\u00FCgbarkeit",
     "Erhalten Sie direkte Anfragen von Kunden in Ihrer N\u00E4he",
@@ -922,7 +911,7 @@ function buildProviderRegisterPage(locale: Locale): Omit<ResolvedSeoPage, "id" |
     faqs: locale === "de" ? [
     {
         question: "Welche Kosten entstehen f\u00FCr Dienstleister?",
-        answer: "Auf GruntWrk bezahlen Sie nicht f\u00FCr die Antwort auf eine Anfrage. Die Auftragsgeb\u00FChr betr\u00E4gt 10 %, wenn der Auftrag zustande kommt.",
+        answer: "Auf GruntWrk bezahlen Sie nicht f\u00FCr die Antwort auf eine Anfrage. Die Auftragsgeb\u00FChr betr\u00E4gt 10 %, wenn der Auftrag abgeschlossen ist.",
     },
     {
         question: "Welche Dienstleistungen kann ich anbieten?",
@@ -936,7 +925,7 @@ function buildProviderRegisterPage(locale: Locale): Omit<ResolvedSeoPage, "id" |
       ? [
           {
             question: "Como funciona o preço para prestadores?",
-            answer: "No GruntWrk não paga para responder. A taxa de trabalho é 10% quando o trabalho avança.",
+            answer: "No GruntWrk não paga para responder. A taxa de trabalho é 10% após a conclusão do trabalho.",
           },
           {
             question: "Que serviços posso oferecer?",
@@ -950,7 +939,7 @@ function buildProviderRegisterPage(locale: Locale): Omit<ResolvedSeoPage, "id" |
       : [
           {
             question: "How does pricing work for providers?",
-            answer: "On GruntWrk you do not pay to respond. The provider job fee is 10% when the work moves ahead.",
+            answer: "On GruntWrk you do not pay to respond. The provider job fee is 10% after the work is completed.",
           },
           {
             question: "What services can I offer?",
@@ -1067,7 +1056,7 @@ function buildServicesIndexPage(locale: Locale): Omit<ResolvedSeoPage, "id" | "k
       ? "De limpezas e canalização a pintura e mudanças, o GruntWrk junta categorias práticas que clientes pedem com frequência."
       : "From cleaning and plumbing to painting and moving, GruntWrk brings together practical categories customers request often."),
     primaryCta: { label: LABELS.request[locale], href: buildCustomerRequestHref() },
-    secondaryCta: { label: LABELS.join[locale], href: buildProviderSignupHref() },
+    secondaryCta: { label: LABELS.join[locale], href: providerSignupHref() },
     sections: [
       {
         title: locale === "de" ? "Das finden Sie hier" : (isPt ? "O que encontra aqui" : "What you will find here"),
@@ -1162,7 +1151,7 @@ function buildComparisonPage(locale: Locale, competitor: "fixando" | "zaask") {
       heroDescription: locale === "de" ? `Sie suchen eine Alternative zu ${label}? GruntWrk macht Anfragen, Profile und Buchungen f\u00FCr Kunden und Dienstleister direkter und einfacher.` : (isPt
         ? `Se procura uma alternativa ao ${label}, o GruntWrk foi desenhado para tornar pedidos, perfis e reservas mais diretos para clientes e prestadores.`
         : `If you are looking for an alternative to ${label}, GruntWrk is designed to make requests, profiles, and bookings more direct for customers and providers.`),
-      primaryCta: { label: LABELS.join[locale], href: buildProviderSignupHref() },
+      primaryCta: { label: LABELS.join[locale], href: providerSignupHref() },
       secondaryCta: { label: LABELS.request[locale], href: buildCustomerRequestHref() },
       sections: [
         {
@@ -1188,12 +1177,12 @@ function buildComparisonPage(locale: Locale, competitor: "fixando" | "zaask") {
           items: locale === "de" ? [
     "\u00D6ffentliche Profile, damit Kunden die Eignung vor ihrer Anfrage pr\u00FCfen k\u00F6nnen.",
     "Mehr direkte Anfragen zwischen Kunden und Dienstleistern.",
-    "Eine Auftragsgeb\u00FChr von 10 % f\u00FCr Dienstleister, wenn der Auftrag zustande kommt, statt Geb\u00FChren allein f\u00FCr die Antwort auf eine Anfrage.",
+    "Eine Auftragsgeb\u00FChr von 10 % f\u00FCr Dienstleister, wenn der Auftrag abgeschlossen ist, statt Geb\u00FChren allein f\u00FCr die Antwort auf eine Anfrage.",
 ] : (isPt
             ? [
                 "Perfis públicos para clientes avaliarem melhor antes de pedir trabalho.",
                 "Pedidos mais diretos entre clientes e prestadores.",
-                "Taxa de trabalho de 10% quando o trabalho avança, em vez de pagar só para responder.",
+                "Taxa de trabalho de 10% após a conclusão do trabalho, em vez de pagar só para responder.",
               ]
             : [
                 "Public profiles so customers can judge fit before requesting work.",

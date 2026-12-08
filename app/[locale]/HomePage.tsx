@@ -10,11 +10,7 @@ import AboutHeaderButton from "./AboutHeaderButton";
 import { SiteBottomNav } from "./SiteChrome";
 
 const APP_BASE_URL = "https://app.gruntwrk.com";
-const HOME_HREF = APP_BASE_URL;
-const LOGIN_HREF = appHref("/login");
-const REQUEST_SERVICE_HREF = appHref("/jobs/new");
 const SEARCH_PROVIDERS_HREF = appHref("/directory?search=1");
-const PROVIDER_HREF = loginHref("/provider/profile");
 const MARQUEE_BG = "/images/marquee-background.webp";
 
 const CATEGORY_IMAGES: Record<string, string> = {
@@ -39,10 +35,6 @@ const LOCALES_TOGGLE: { code: Locale; label: string }[] = [
   { code: "pt", label: "PT" },
   { code: "de", label: "DE" },
 ];
-
-function loginHref(next: string) {
-  return `${APP_BASE_URL}/login?next=${encodeURIComponent(next)}`;
-}
 
 function appHref(path: string) {
   return `${APP_BASE_URL}${path}`;
