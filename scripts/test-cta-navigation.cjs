@@ -12,7 +12,7 @@ function render(props, tracker = () => {}) {
     if (name === 'react') return { useState: initial => [initial, value => states.push(value)], useEffect: () => {} };
     if (name === '../lib/appDestination') {
       const moduleExports = {};
-      vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/appDestination.ts','utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: moduleExports, URL });
+      vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/appDestination.ts','utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: moduleExports, URL, URLSearchParams });
       return moduleExports;
     }
     if (name === '../lib/googleTag') return {
@@ -53,7 +53,7 @@ for (const locale of ['en', 'pt', 'de']) {
 }
 
 const destinationModule = {};
-vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/appDestination.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: destinationModule, URL });
+vm.runInNewContext(ts.transpileModule(fs.readFileSync('lib/appDestination.ts', 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS } }).outputText, { exports: destinationModule, URL, URLSearchParams });
 for (const locale of ['en', 'pt', 'de']) {
   const url = new URL(destinationModule.appDestination('https://app.gruntwrk.com/jobs/new?category=cleaning', locale, 'gw_service_country=DE'));
   assert.equal(url.searchParams.get('countryCode'), 'DE'); assert.equal(url.searchParams.get('lang'), locale);
@@ -70,3 +70,23 @@ for (const country of ["FR", "AU", "US", "GB", "ZZ"]) {
   assert.equal(explicit.searchParams.get("lang"), "en");
 }
 console.log("PASS unsupported service countries are not forwarded from cookies or links");
+
+for (const locale of ['en', 'pt', 'de']) {
+  const signupHref = destinationModule.providerSignupHref();
+  for (const [href, parameters] of [
+    ['https://app.gruntwrk.com/jobs/new?category=cleaning', { countryCode: 'PT', category: 'cleaning' }],
+    ['https://app.gruntwrk.com/directory?search=1&town=Lisboa', { country: 'PT', search: '1', town: 'Lisboa' }],
+    [signupHref, { country: 'PT', intent: 'register', section: 'provider', next: '/provider/profile' }],
+  ]) {
+    const url = new URL(destinationModule.appDestination(href, locale, 'other=DE; gw_service_country=PT'));
+    for (const [key, value] of Object.entries(parameters)) assert.equal(url.searchParams.get(key), value);
+    assert.equal(url.searchParams.get('lang'), locale);
+    assert.equal(url.searchParams.has('country' in parameters ? 'countryCode' : 'country'), false);
+  }
+  const explicit = new URL(destinationModule.appDestination('https://app.gruntwrk.com/directory?country=DE&countryCode=PT', locale, 'gw_service_country=PT'));
+  assert.equal(explicit.searchParams.get('country'), 'DE');
+  assert.equal(explicit.searchParams.has('countryCode'), false);
+  const external = 'https://other.example/directory?country=DE';
+  assert.equal(destinationModule.appDestination(external, locale, 'gw_service_country=PT'), external);
+}
+console.log('PASS site-to-app contracts: country routing, language, category, provider registration and explicit overrides');

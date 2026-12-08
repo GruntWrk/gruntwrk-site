@@ -13,17 +13,6 @@ function appHrefWithLocale(path: string, locale: Locale) {
   return url.toString();
 }
 
-function buildProviderSignupHref() {
-  const params = new URLSearchParams({
-    intent: "register",
-    section: "provider",
-    next: "/provider/profile",
-  });
-  return `${APP_BASE_URL}/login?${params.toString()}`;
-}
-
-const PROVIDER_SIGNUP_HREF = buildProviderSignupHref();
-
 function BrandMark({ className }: { className?: string }) {
   return (
     <svg className={className} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true">

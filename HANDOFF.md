@@ -76,6 +76,7 @@ Use `/handoff` at the start of a session and `/handoff-save` at the end.
 - 8b51a22 Site: remove "customers pay less" perk and payment steps reference
 
 ## 10. What Was Done in the Last Session
+- 8 December 2026: aligned site CTA handoffs with each app route's country parameter (customer requests use countryCode; provider directory and login use country), unified provider registration links, and clarified that the 10% provider fee follows job completion. Marketing site only; no customer communications or payments run.
 - 9 September 2026: changed only homepage image URLs and added three WebP assets. Category cards reuse the deployed app's `*-800.webp` files. Fee diagrams remain 1672 x 941; the background remains 1536 x 1024. Layout, CSS, cropping and displayed dimensions are unchanged. Combined homepage image assets fall from 26.7 MB to 0.83 MB (EN) / 0.84 MB (PT). Build, image decoding, shared-asset HTTP checks and source comparison passed. Original PNGs remain available. Existing local tracking/middleware edits are excluded from this branch.
 
 Previous session context:

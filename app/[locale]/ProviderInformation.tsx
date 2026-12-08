@@ -2,7 +2,8 @@
 import { TrackedCtaLink } from "../TrackedCtaLink";
 import { getDictionary, type Locale } from "../../lib/i18n";
 import { siteLabels } from "../../lib/siteLabels";
-const PROVIDER_HREF = "https://app.gruntwrk.com/login?next=%2Fprovider%2Fprofile";
+import { providerSignupHref } from "../../lib/appDestination";
+
 function ArrowIcon() {
   return (
     <svg className="btnIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -49,7 +50,7 @@ export default function ProviderInformation({ locale }: { locale: Locale }) {
                 </ul>
                 <TrackedCtaLink
                   className="hp-btn-primary"
-                  href={PROVIDER_HREF}
+                  href={providerSignupHref()}
                   ctaLocation="home_provider_section"
                   locale={locale}
                   pageKind="home"
